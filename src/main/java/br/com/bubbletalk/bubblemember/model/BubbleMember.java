@@ -41,6 +41,8 @@ public class BubbleMember {
 
     @CreationTimestamp
     private LocalDateTime joinedAt;
+    
+    public BubbleMember() {}
 
 	public BubbleMember(Long id, Bubble bubble, User user, BubbleRole role, LocalDateTime joinedAt) {
 		super();

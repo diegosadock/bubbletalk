@@ -8,6 +8,8 @@ import org.hibernate.annotations.CreationTimestamp;
 import br.com.bubbletalk.user.model.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -47,6 +49,9 @@ public class Bubble {
     @ManyToOne(optional = false)
     @JoinColumn(name = "created_by")
     private User createdBy;
+    
+    @Enumerated(EnumType.STRING)
+    private BubbleType bubbleType = BubbleType.GENERAL;
 
     @CreationTimestamp
     private LocalDateTime createdAt;
@@ -57,9 +62,11 @@ public class Bubble {
             publicId = UUID.randomUUID();
         }
     }
+    
+    public Bubble() {}
 
 	public Bubble(Long id, UUID publicId, String name, String description, String spiritualGuidelines, Boolean isPublic,
-			User createdBy, LocalDateTime createdAt) {
+			User createdBy, BubbleType bubbleType, LocalDateTime createdAt) {
 		super();
 		this.id = id;
 		this.publicId = publicId;
@@ -68,6 +75,7 @@ public class Bubble {
 		this.spiritualGuidelines = spiritualGuidelines;
 		this.isPublic = isPublic;
 		this.createdBy = createdBy;
+		this.bubbleType = bubbleType;
 		this.createdAt = createdAt;
 	}
 
@@ -125,6 +133,14 @@ public class Bubble {
 
 	public void setCreatedBy(User createdBy) {
 		this.createdBy = createdBy;
+	}
+
+	public BubbleType getBubbleType() {
+		return bubbleType;
+	}
+
+	public void setBubbleType(BubbleType bubbleType) {
+		this.bubbleType = bubbleType;
 	}
 
 	public LocalDateTime getCreatedAt() {
